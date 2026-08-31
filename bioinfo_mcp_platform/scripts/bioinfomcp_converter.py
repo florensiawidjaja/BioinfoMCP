@@ -34,6 +34,12 @@ class BioinfoMCP:
         api_version = os.getenv('AZURE_OPENAI_API_VERSION')
         api_endpoint = os.getenv('AZURE_OPENAI_ENDPOINT')
 
+        # Fall back to environment variables if keys were not explicitly provided
+        if not api_key:
+            api_key = os.getenv('OPENAI_API_KEY')
+        if not api_model_name:
+            api_model_name = os.getenv('API_MODEL_NAME', 'gpt-4.1-mini')
+
         file = open('system_prompt_3.txt', 'r')
         self.sys_prompt = file.read()
         self.api_model_name = api_model_name
